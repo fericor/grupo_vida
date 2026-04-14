@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Login - Demo Estructura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 480px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 1.8rem;
+            font-weight: 600;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #2d3748;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            outline: none;
+            background-color: #fafbfc;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background-color: white;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .radio-group input {
+            width: auto;
+            margin: 0;
+            transform: scale(1.1);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .info-note {
+            font-size: 0.7rem;
+            color: #718096;
+            text-align: center;
+            margin-top: 1.5rem;
+            border-top: 1px solid #edf2f7;
+            padding-top: 1rem;
+        }
+
+        .badge {
+            background: #f0f4ff;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>🔐 Acceso al Sistema</h2>
+    <form id="loginForm">
+        <!-- CAMPO USUARIO (ID) - simulado autoincremental -->
+        <div class="form-group">
+            <label>👤 ID Usuario <span class="badge">auto-incrementable (INT)</span></label>
+            <input type="number" id="userId" placeholder="Ej: 1001" readonly style="background:#eef2ff; cursor:not-allowed;">
+            <small style="color:#4a5568;">* Auto generado, solo lectura</small>
+        </div>
+
+        <!-- CAMPO NOMBRE (VARCHAR 20) -->
+        <div class="form-group">
+            <label>📛 Nombre completo <span class="badge">VARCHAR(20)</span></label>
+            <input type="text" id="nombre" maxlength="20" placeholder="Máx. 20 caracteres" required>
+        </div>
+
+        <!-- CAMPO EMAIL (VARCHAR 30) -->
+        <div class="form-group">
+            <label>📧 Correo electrónico <span class="badge">VARCHAR(30)</span></label>
+            <input type="email" id="email" maxlength="30" placeholder="usuario@ejemplo.com" required>
+        </div>
+
+        <!-- CAMPO TELÉFONO (INT y VARCHAR 13) -> en HTML tratamos como texto con límite 13 -->
+        <div class="form-group">
+            <label>📞 Teléfono <span class="badge">INT (VARCHAR 13)</span></label>
+            <input type="tel" id="telefono" maxlength="13" placeholder="Ej: 3412345678" required>
+        </div>
+
+        <!-- CAMPO CONTRASEÑA (VARCHAR 512) -->
+        <div class="form-group">
+            <label>🔒 Contraseña <span class="badge">VARCHAR(512)</span></label>
+            <input type="password" id="password" placeholder="Mínimo 4 caracteres" required>
+        </div>
+
+        <!-- CAMPO ACTIVO (BOOLEAN) -->
+        <div class="form-group">
+            <label>✅ Estado del usuario (Activo)</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="activo" value="activo" checked> ✅ Activo
+                </label>
+                <label>
+                    <input type="radio" name="activo" value="inactivo"> ❌ Inactivo
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" id="loginBtn">Iniciar sesión / Validar</button>
+        <div class="info-note">
+            🔍 Simulación: Se validará existencia de correo, nombre correcto y contraseña. <br>
+            (Demo: correo válido: demo@test.com | nombre: "AdminPrincipal" | pass: "123456")
+        </div>
+    </form>
+</div>
+
+<script>
+    // -------------------------------
+    // 1. SIMULACIÓN DE BASE DE DATOS (en memoria)
+    // Representa la tabla de usuarios con las características:
+    // ID (INT autoincrementable) - Nombre VARCHAR(20) - Email VARCHAR(30) 
+    // Teléfono INT(representado como string de 13) - Contraseña VARCHAR(512) - Activo BOOLEAN
+    // -------------------------------
+    let usuariosDB = [
+        {
+            id: 1,
+            nombre: "AdminPrincipal",      // 13 caracteres, dentro del VARCHAR(20)
+            email: "demo@test.com",        // dentro de VARCHAR(30)
+            telefono: "34159876234",       // 13 caracteres máximo
+            password: "123456",            // en un caso real sería hash, pero para demo texto plano
+            activo: true
+        },
+        {
+            id: 2,
+            nombre: "MariaLopez",
+            email: "maria@correo.com",
+            telefono: "11223344556",
+            password: "maria2024",
+            activo: true
+        },
+        {
+            id: 3,
+            nombre: "UsuarioInact",
+            email: "inactivo@ejemplo.com",
+            telefono: "99988877766",
+            password: "passInact",
+            activo: false
+        }
+    ];
+
+    // Variable para simular el próximo ID autoincrementable (si se registraran nuevos, pero este login solo valida)
+    let proximoId = 4;  // para mantener coherencia si alguien quisiera extender
+
+    // Referencias a elementos del DOM
+    const userIdField = document.getElementById('userId');
+    const nombreField = document.getElementById('nombre');
+    const emailField = document.getElementById('email');
+    const telefonoField = document.getElementById('telefono');
+    const passwordField = document.getElementById('password');
+    const activoRadios = document.querySelectorAll('input[name="activo"]');
+    const loginForm = document.getElementById('loginForm');
+
+    // Función para generar un nuevo ID autoincremental (aunque en este login no se crean usuarios, solo se valida)
+    // Pero mostramos un ejemplo de cómo sería un ID nuevo si se hiciera registro.
+    // Para fines demostrativos, al cargar la página generamos un ID de ejemplo simulado (el próximo)
+    function generarNuevoId() {
+        return proximoId;
+    }
+
+    // Mostrar en el campo ID un valor ilustrativo (simula que el sistema asigna autoincrement)
+    // Elegimos un ID que no colisione, mostramos el próximo ID disponible para un nuevo registro hipotético.
+    // Pero como es login, mantenemos un número estático de ejemplo, pero reflejamos la idea.
+    userIdField.value = generarNuevoId();  // mostraría 4 -> refleja autoincrementable
+    
+    // Función que lanza popup con mensaje personalizado
+    function mostrarPopup(mensaje, tipo = 'error') {
+        // alert personalizado visualmente bonito pero usando alert nativo para simplicidad
+        // pero usaremos un alert con ícono y emoji según petición (pop up)
+        let titulo = '';
+        if (tipo === 'error') titulo = '❌ ERROR';
+        else if (tipo === 'warning') titulo = '⚠️ ADVERTENCIA';
+        else titulo = 'ℹ️ INFO';
+        
+        // El usuario pide específicamente "pop up" que diga lo que falta o está mal
+        alert(`${titulo}\n\n${mensaje}`);
+    }
+
+    // Función que valida según reglas de negocio:
+    // - Verificar que el correo existe en la base de datos simulada.
+    // - Verificar que el nombre de usuario (nombre completo) coincida exactamente con el registro que tiene ese email.
+    // - Verificar que la contraseña coincida con la almacenada para ese email.
+    // - Verificar adicionalmente si el usuario está activo (activo === true)
+    // Si falta algo o está mal, muestra popup específico.
+    function validarCredenciales(emailIngresado, nombreIngresado, passwordIngresada) {
+        // Buscar usuario por email (existencia de correo)
+        const usuario = usuariosDB.find(user => user.email === emailIngresado);
+        
+        // 1. Validar si el correo NO existe
+        if (!usuario) {
+            mostrarPopup(`El correo "${emailIngresado}" no existe en nuestra base de datos.\nVerifica el email registrado.`, 'error');
+            return false;
+        }
+        
+        // 2. Validar que el nombre coincida con el nombre asociado a ese email
+        if (usuario.nombre !== nombreIngresado) {
+            mostrarPopup(`El nombre de usuario es incorrecto para el correo "${emailIngresado}".\nEl nombre registrado es: "${usuario.nombre}".`, 'error');
+            return false;
+        }
+        
+        // 3. Validar contraseña
+        if (usuario.password !== passwordIngresada) {
+            mostrarPopup(`❌ Contraseña incorrecta.\nLa contraseña no coincide con la cuenta de ${emailIngresado}.`, 'error');
+            return false;
+        }
+        
+        // 4. Validar estado ACTIVO (booleano)
+        if (!usuario.activo) {
+            mostrarPopup(`⚠️ Usuario inactivo. El usuario ${usuario.nombre} tiene estado ACTIVO = false.\nComuníquese con administración.`, 'warning');
+            return false;
+        }
+        
+        // Si todo está correcto
+        return true;
+    }
+
+    // Validaciones extra de formato según las reglas de los campos (longitudes máximas)
+    // Pero los campos HTML ya limitan con maxlength, pero adicionalmente verificamos
+    function validarLongitudesCampos(nombre, email, telefono, password) {
+        if (nombre.length > 20) {
+            mostrarPopup(`El campo NOMBRE excede los 20 caracteres permitidos (VARCHAR 20).\nTiene ${nombre.length} caracteres.`, 'error');
+            return false;
+        }
+        if (email.length > 30) {
+            mostrarPopup(`El campo EMAIL excede los 30 caracteres permitidos (VARCHAR 30).\nLongitud actual: ${email.length}`, 'error');
+            return false;
+        }
+        if (telefono.length > 13) {
+            mostrarPopup(`El campo TELÉFONO excede los 13 caracteres permitidos (VARCHAR 13).\nIngresó ${telefono.length} caracteres.`, 'error');
+            return false;
+        }
+        if (password.length === 0) {
+            mostrarPopup(`La contraseña no puede estar vacía. Debe tener al menos 1 carácter (VARCHAR 512).`, 'error');
+            return false;
+        }
+        // Validar que teléfono solo contenga números (opcional por tipo INT conceptual, pero el enunciado dice INT y VARCHAR 13)
+        // El teléfono aunque es tipo INT en la teoría, con VARCHAR 13 aceptamos dígitos y guiones opcionales, pero pediremos solo números.
+        const soloNumeros = /^\d+$/.test(telefono);
+        if (!soloNumeros) {
+            mostrarPopup(`El teléfono debe contener solo dígitos numéricos (representa tipo INT). Valor actual: ${telefono}`, 'error');
+            return false;
+        }
+        return true;
+    }
+
+    // Obtener el valor booleano del campo Activo según radio seleccionado
+    function obtenerEstadoActivo() {
+        const activoSeleccionado = document.querySelector('input[name="activo"]:checked').value;
+        return activoSeleccionado === 'activo'; // true si activo, false si inactivo
+    }
+
+    // Evento principal del login
+    loginForm.addEventListener('submit', function(event) {
+        event.preventDefault();  // Evita recargar la página
+        
+        // Obtener valores de los campos
+        const nombreValue = nombreField.value.trim();
+        const emailValue = emailField.value.trim();
+        const telefonoValue = telefonoField.value.trim();
+        const passwordValue = passwordField.value;
+        const activoValue = obtenerEstadoActivo();
+        
+        // Paso 1: Validaciones de longitud y formato según especificaciones técnicas (tipos)
+        if (!validarLongitudesCampos(nombreValue, emailValue, telefonoValue, passwordValue)) {
+            return; // si falla validación de campos se detiene
+        }
+        
+        // Validación extra: el campo nombre no puede estar vacío
+        if (nombreValue === "") {
+            mostrarPopup("El campo NOMBRE es obligatorio.", 'error');
+            return;
+        }
+        if (emailValue === "") {
+            mostrarPopup("El campo EMAIL es obligatorio.", 'error');
+            return;
+        }
+        if (telefonoValue === "") {
+            mostrarPopup("El campo TELÉFONO es obligatorio.", 'error');
+            return;
+        }
+        if (passwordValue === "") {
+            mostrarPopup("La contraseña no puede ir vacía.", 'error');
+            return;
+        }
+        
+        // Llamar a la función central que valida existencia de correo, nombre correcto y contraseña
+        const credencialesValidas = validarCredenciales(emailValue, nombreValue, passwordValue);
+        
+        if (credencialesValidas) {
+            // Si las credenciales son correctas Y además el usuario está activo, mostramos éxito.
+            // NOTA: La función validarCredenciales ya incluye verificación de activo, por tanto si llegó hasta aquí todo está perfecto.
+            mostrarPopup(`✅ LOGIN EXITOSO\nBienvenido ${nombreValue}\nEstado: Activo\nID de usuario simulado (autoincrementable): ${userIdField.value}`, 'success');
+            // Podrías redirigir a dashboard en un caso real
+            // window.location.href = "dashboard.html";
+        }
+    });
+    
+    // Información adicional: Para demostrar que el campo ID es autoincrementable, 
+    // agregamos un pequeño efecto al hacer foco sobre algún campo (opcional)
+    // También si se quisiera crear un nuevo usuario simulando insert, pero el enunciado solo pide login con validación.
+    // El campo teléfono acepta hasta 13 caracteres y se fuerza solo numeros.
+    
+    // Mejora: En vivo, cuando el usuario escriba en teléfono, evitar caracteres no numéricos
+    telefonoField.addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 13);
+    });
+    
+    // También el campo nombre puede tener restricción de caracteres pero se deja texto normal
+    // Adicionalmente, forzar que el email no tenga espacios y respete maxlength 30
+    emailField.addEventListener('input', function() {
+        if (this.value.length > 30) this.value = this.value.slice(0,30);
+    });
+    
+    nombreField.addEventListener('input', function() {
+        if (this.value.length > 20) this.value = this.value.slice(0,20);
+    });
+    
+    // Mostrar un mensaje de ayuda en consola para que sepan los datos de prueba
+    console.log("🔧 Datos de prueba para login exitoso:");
+    console.log("Correo: demo@test.com | Nombre: AdminPrincipal | Contraseña: 123456 | Activo: Sí");
+    console.log("Correo: maria@correo.com | Nombre: MariaLopez | Contraseña: maria2024 | Activo: Sí");
+    console.log("Usuario inactivo de prueba: inactivo@ejemplo.com | Nombre: UsuarioInact | pass: passInact | Activo: false");
+    
+    // Añadir tooltip explicativo en el campo ID para mostrar autoincrement
+    userIdField.title = "ID autoincremental tipo INT asignado por el sistema";
+</script>
+</body>
+</html>
