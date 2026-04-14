@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Login Plus · Acceso seguro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef2f7 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        /* HEADER FIJO CON LOGO IZQUIERDA */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 2rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            background: #0f2b3d;
+            width: 42px;
+            height: 42px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(120deg, #1e2a3a, #2c3e50);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        /* tarjeta principal */
+        .card-login {
+            background: white;
+            max-width: 480px;
+            width: 100%;
+            margin: 5rem auto 1.5rem;
+            border-radius: 2rem;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.3rem;
+        }
+
+        .desc {
+            color: #475569;
+            margin-bottom: 1.8rem;
+            font-size: 0.9rem;
+            border-left: 3px solid #2563eb;
+            padding-left: 0.8rem;
+        }
+
+        .input-field {
+            margin-bottom: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e293b;
+        }
+
+        input {
+            padding: 0.9rem 1rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 1.2rem;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            background: #ffffff;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-entrar {
+            background: #1e3a8a;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.9rem;
+            width: 100%;
+            border: none;
+            border-radius: 2rem;
+            cursor: pointer;
+            margin: 0.5rem 0 1.3rem 0;
+            transition: 0.2s;
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.25);
+        }
+
+        .btn-entrar:hover {
+            background: #0f2b6d;
+            transform: scale(0.98);
+        }
+
+        .flex-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.2rem;
+        }
+
+        .btn-sec {
+            flex: 1;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 0.7rem 0;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1f2a44;
+            text-align: center;
+        }
+
+        .btn-sec:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        .alert-box {
+            background: #fee2e2;
+            border-left: 5px solid #dc2626;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #991b1b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-success {
+            background: #e0f2fe;
+            border-left-color: #0284c7;
+            color: #075985;
+        }
+
+        .info-note {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1.6rem;
+            color: #4b5563;
+            background: #f9fafb;
+            padding: 0.7rem;
+            border-radius: 1rem;
+        }
+
+        hr {
+            margin: 0.8rem 0;
+            border: none;
+            height: 1px;
+            background: #eef2f6;
+        }
+
+        @media (max-width: 520px) {
+            .card-login {
+                padding: 1.5rem;
+            }
+            .flex-buttons {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+            .btn-sec {
+                width: 100%;
+            }
+            .top-header {
+                padding: 0.6rem 1.2rem;
+            }
+            .logo-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="top-header">
+    <div class="logo-header">
+        <div class="logo-circle">✨</div>
+        <span class="logo-title">AccesoYa</span>
+    </div>
+</header>
+
+<div class="card-login" id="appCard">
+    <h2>Iniciar sesión</h2>
+    <div class="desc">Ingresa con tu cuenta existente</div>
+
+    <!-- contenedor dinámico para alertas -->
+    <div id="messageZone"></div>
+
+    <!-- campos login -->
+    <div class="input-field">
+        <label>📧 Correo electrónico</label>
+        <input type="email" id="emailInput" name="email" placeholder="tucuenta@ejemplo.com" autocomplete="email">
+    </div>
+    <div class="input-field">
+        <label>🔐 Contraseña</label>
+        <input type="password" id="passwordInput" name="contrasena" placeholder="········" autocomplete="current-password">
+    </div>
+
+    <button class="btn-entrar" id="loginBtn">➡️ Entrar</button>
+
+    <div class="flex-buttons">
+        <button class="btn-sec" id="recoverBtn">🔁 Recuperar contraseña</button>
+        <button class="btn-sec" id="registerBtn">📝 Registrarse</button>
+    </div>
+    <div class="info-note">
+        💡 Simulación: Para probar, registra un nuevo usuario o usa demo@demo.com / 123456
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- GESTIÓN DE USUARIOS EN LOCALSTORAGE ----------
+        // Clave para guardar la base de usuarios (simulada)
+        const STORAGE_KEY = "miApp_usuarios";
+
+        // Función para cargar usuarios desde localStorage, si no hay, creamos dos usuarios de ejemplo
+        function cargarUsuarios() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                return JSON.parse(stored);
+            } else {
+                // usuarios de ejemplo para que la demo funcione inmediatamente
+                const defaultUsers = [
+                    { email: "demo@demo.com", password: "123456" },
+                    { email: "ana@prueba.com", password: "segura123" }
+                ];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultUsers));
+                return defaultUsers;
+            }
+        }
+
+        // Guardar array de usuarios
+        function guardarUsuarios(usuarios) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(usuarios));
+        }
+
+        // función para mostrar mensajes (error o éxito)
+        function mostrarMensaje(mensaje, esError = true) {
+            const zone = document.getElementById("messageZone");
+            if (!zone) return;
+            const alertDiv = document.createElement("div");
+            alertDiv.className = "alert-box";
+            if (!esError) {
+                alertDiv.classList.add("alert-success");
+            }
+            // icono simple
+            const icono = esError ? "⚠️" : "✅";
+            alertDiv.innerHTML = `${icono} ${mensaje}`;
+            // Limpiar zona antes de agregar nuevo mensaje
+            zone.innerHTML = "";
+            zone.appendChild(alertDiv);
+            // Auto desaparecer después de 3.5 segundos (excepto si es algo de recuperación que se queda hasta que cierren)
+            setTimeout(() => {
+                if (zone.firstChild === alertDiv) {
+                    zone.innerHTML = "";
+                }
+            }, 4000);
+        }
+
+        // limpiar mensajes
+        function limpiarMensajes() {
+            const zone = document.getElementById("messageZone");
+            if (zone) zone.innerHTML = "";
+        }
+
+        // ---- FUNCIONES PRINCIPALES ----
+        // 1. INICIAR SESIÓN (Entrar)
+        function intentarLogin(email, password) {
+            // validar campos no vacíos
+            if (!email || !password) {
+                mostrarMensaje("❌ Debes completar email y contraseña.", true);
+                return false;
+            }
+            const usuarios = cargarUsuarios();
+            // buscar usuario por email (case insensitive en email para comodidad)
+            const usuarioExistente = usuarios.find(user => user.email.toLowerCase() === email.toLowerCase());
+            if (!usuarioExistente) {
+                // EL MENSAJE CLAVE: "el usuario no existe"
+                mostrarMensaje("❌ El usuario no existe.", true);
+                return false;
+            }
+            // validar contraseña
+            if (usuarioExistente.password !== password) {
+                mostrarMensaje("🔐 Contraseña incorrecta. Intenta de nuevo.", true);
+                return false;
+            }
+            // éxito: login correcto
+            mostrarMensaje(`🎉 ¡Bienvenido ${usuarioExistente.email}! Has accedido correctamente.`, false);
+            // opcional: limpiar campos
+            document.getElementById("emailInput").value = "";
+            document.getElementById("passwordInput").value = "";
+            return true;
+        }
+
+        // 2. REGISTRAR NUEVO USUARIO
+        function registrarUsuario(email, password) {
+            if (!email || !password) {
+                mostrarMensaje("⚠️ Para registrarte, completa email y contraseña.", true);
+                return false;
+            }
+            // validar formato email simple
+            if (!email.includes("@") || !email.includes(".")) {
+                mostrarMensaje("📧 Ingresa un correo electrónico válido (ejemplo@dominio.com).", true);
+                return false;
+            }
+            if (password.length < 4) {
+                mostrarMensaje("🔒 La contraseña debe tener al menos 4 caracteres.", true);
+                return false;
+            }
+            const usuarios = cargarUsuarios();
+            const yaExiste = usuarios.some(user => user.email.toLowerCase() === email.toLowerCase());
+            if (yaExiste) {
+                mostrarMensaje("⚠️ Ya existe una cuenta con ese email. Prueba con otro o inicia sesión.", true);
+                return false;
+            }
+            // agregar nuevo usuario
+            usuarios.push({ email: email.trim(), password: password });
+            guardarUsuarios(usuarios);
+            mostrarMensaje(`🎉 ¡Registro exitoso! Ya puedes iniciar sesión con ${email}`, false);
+            // limpiar campos
+            document.getElementById("emailInput").value = "";
+            document.getElementById("passwordInput").value = "";
+            return true;
+        }
+
+        // 3. RECUPERAR CONTRASEÑA (simulado, busca si el email existe)
+        function recuperarPassword(email) {
+            if (!email) {
+                mostrarMensaje("✏️ Indica tu correo para recuperar la contraseña.", true);
+                return;
+            }
+            const usuarios = cargarUsuarios();
+            const usuarioEncontrado = usuarios.find(user => user.email.toLowerCase() === email.toLowerCase());
+            if (!usuarioEncontrado) {
+                // mensaje de cuenta no existente pero con contexto de recuperación
+                mostrarMensaje("❌ No existe una cuenta con ese correo electrónico. Regístrate primero.", true);
+                return;
+            }
+            // Simulación: mostrar la contraseña (en una app real se envía email)
+            mostrarMensaje(`🔓 Tu contraseña es: "${usuarioEncontrado.password}". Anótala o cámbiala tras entrar.`, false);
+        }
+
+        // ---------- EVENTOS Y ASIGNACIÓN DE BOTONES ----------
+        const loginButton = document.getElementById("loginBtn");
+        const recoverButton = document.getElementById("recoverBtn");
+        const registerButton = document.getElementById("registerBtn");
+        const emailField = document.getElementById("emailInput");
+        const passField = document.getElementById("passwordInput");
+
+        // Evento para el botón ENTRAR
+        loginButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            const email = emailField.value.trim();
+            const password = passField.value;
+            intentarLogin(email, password);
+        });
+
+        // Evento para botón REGISTRARSE (crea nueva cuenta si no existe)
+        registerButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            const email = emailField.value.trim();
+            const password = passField.value;
+            if (!email || !password) {
+                mostrarMensaje("📝 Para registrarte, necesitamos un email y una contraseña.", true);
+                return;
+            }
+            registrarUsuario(email, password);
+        });
+
+        // Evento para botón RECUPERAR CONTRASEÑA
+        recoverButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            const email = emailField.value.trim();
+            if (!email) {
+                mostrarMensaje("📧 Ingresa el email asociado a tu cuenta para recuperar contraseña.", true);
+                return;
+            }
+            recuperarPassword(email);
+        });
+
+        // Bonus: presionar Enter en cualquier campo ejecuta el login (opcional, mejora UX)
+        const inputs = [emailField, passField];
+        inputs.forEach(input => {
+            input.addEventListener("keypress", (event) => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    loginButton.click();
+                }
+            });
+        });
+
+        // Pequeña ayuda: si la consola está abierta, dejamos un log amigable
+        console.log("✅ Página lista. Registro/Login simulado con localStorage. Mensaje 'usuario no existe' funciona perfecto.");
+    })();
+</script>
+</body>
+</html>
